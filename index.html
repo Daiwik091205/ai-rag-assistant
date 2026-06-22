@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI RAG Assistant</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="background-elements">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+    </div>
+
+    <div class="container">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h2><i class="fa-solid fa-brain"></i> RAG Brain</h2>
+                <p>Knowledge Base</p>
+            </div>
+            
+            <div class="upload-section">
+                <div class="upload-area" id="drop-zone">
+                    <i class="fa-solid fa-cloud-arrow-up"></i>
+                    <p>Drop .txt file here or</p>
+                    <label for="file-upload" class="custom-file-upload">
+                        Browse Files
+                    </label>
+                    <input id="file-upload" type="file" accept=".txt"/>
+                </div>
+                <div id="upload-status" class="upload-status hidden"></div>
+            </div>
+
+            <div class="document-list">
+                <h3>Uploaded Documents</h3>
+                <ul id="docs-list">
+                    <!-- Dynamic list of documents -->
+                    <li class="empty-state">No documents uploaded yet.</li>
+                </ul>
+            </div>
+        </aside>
+
+        <main class="chat-container">
+            <header class="chat-header">
+                <h1>AI Assistant</h1>
+                <div class="status-indicator">
+                    <span class="dot online"></span> API Ready
+                </div>
+            </header>
+
+            <div class="chat-history" id="chat-history">
+                <div class="message system-message">
+                    <div class="avatar"><i class="fa-solid fa-robot"></i></div>
+                    <div class="message-content">
+                        Hello! I am your AI assistant. Upload some text documents on the left, and ask me anything about them!
+                    </div>
+                </div>
+            </div>
+
+            <div class="chat-input-area">
+                <form id="chat-form">
+                    <input type="text" id="chat-input" placeholder="Ask a question about your documents..." autocomplete="off">
+                    <button type="submit" id="send-btn">
+                        <i class="fa-solid fa-paper-plane"></i>
+                    </button>
+                </form>
+            </div>
+        </main>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
